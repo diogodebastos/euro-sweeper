@@ -3,7 +3,7 @@ import { Github, Map as MapIcon, Bomb } from 'lucide-react';
 
 export default function SiteFooter({ page }: { page: 'game' | 'map' | 'boss' }) {
   return (
-    <footer className="flex-shrink-0 flex items-center justify-center gap-6 pt-3 text-sm text-muted-foreground">
+    <footer className="flex-shrink-0 flex items-center justify-center gap-6 pt-2 sm:pt-3 text-sm text-muted-foreground">
       {page !== 'game' && (
         <Link href="/" className="flex items-center gap-1 hover:text-foreground">
           <Bomb className="w-4 h-4" /> Back to the game
