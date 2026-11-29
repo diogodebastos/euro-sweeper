@@ -59,8 +59,8 @@ export default function EuroSweeper() {
   const currentMines = mineCount(currentCountryKey, isHardMode);
   const [isBossBeaten, setIsBossBeaten] = useState(false);
   const unlocked = unlocks(clearedCountries, isBossBeaten);
-  // Countries still to sweep on this tour; the current one is where you already are.
-  const travelDestinations = Object.keys(countries).filter(key => key !== currentCountryKey && !beatenCountries.includes(key));
+  // After the final boss you can travel to any country; the current one is where you already are.
+  const travelDestinations = Object.keys(countries).filter(key => key !== currentCountryKey);
 
   const totalNonMineTiles = useMemo(() => {
     return currentCountry.shape.flat().filter(cell => cell === 1).length - currentMines;
@@ -104,7 +104,9 @@ export default function EuroSweeper() {
   useEffect(() => {
     const saved = loadProgress();
     const open = unlocks(saved.cleared, saved.bossBeaten);
-    setBeatenCountries(saved.beaten);
+    // A champion whose tour is complete starts a fresh one, so clearing any country doesn't end it again.
+    const tourDone = saved.beaten.length === Object.keys(countries).length;
+    setBeatenCountries(saved.bossBeaten && tourDone ? [] : saved.beaten);
     setClearedCountries(saved.cleared);
     setIsClassicMode(open.classic && saved.classic);
     setIsFlagTiles(open.flags && saved.flags);

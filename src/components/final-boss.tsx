@@ -117,7 +117,7 @@ export default function FinalBoss() {
   const finish = (result: 'won' | 'lost', finalBoard: Board) => {
     saveBossRun(null);
     if (result === 'won') {
-      saveProgress({ ...loadProgress(), bossBeaten: true });
+      saveProgress({ ...loadProgress(), bossBeaten: true, beaten: [] });
     } else {
       finalBoard.forEach(line => line.forEach(tile => {
         if (tile.isMine) tile.isRevealed = true;
