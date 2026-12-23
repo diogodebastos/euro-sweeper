@@ -15,8 +15,8 @@ import { cn } from '@/lib/utils';
 export const MENU_ICON_ITEM = 'relative pl-8';
 export const MENU_ICON = 'absolute left-2 w-4 h-4';
 
-// The compact header for phones: title and stats on one row, the controls you
-// use while playing on the next, and everything else in a menu.
+// The compact header for phones: title and stats on one row, then a menu on
+// the left and the controls you use while playing on the right, near the thumb.
 interface MobileBarProps {
   title: string;
   stats: ReactNode;
@@ -26,7 +26,7 @@ interface MobileBarProps {
   onChordingChange: (on: boolean) => void;
   onRestart: () => void;
   restartLabel?: string;
-  // Shown on the controls row, between the buttons and the menu.
+  // Shown on the controls row, between the menu and the buttons.
   extra?: ReactNode;
   // DropdownMenu items for the ⋯ menu.
   menu: ReactNode;
@@ -43,40 +43,42 @@ export default function MobileBar({
         <div className="flex items-center gap-3 text-sm text-muted-foreground flex-shrink-0">{stats}</div>
       </div>
       <div className="flex items-center gap-2 mt-2">
-        <Button
-          variant={isFlagging ? 'default' : 'outline'}
-          size="icon"
-          className="h-9 w-9"
-          onClick={() => onFlaggingChange(!isFlagging)}
-          aria-pressed={isFlagging}
-          aria-label="Flag mode"
-        >
-          <Flag className="w-5 h-5" />
-        </Button>
-        <Button
-          variant={isChording ? 'default' : 'outline'}
-          size="icon"
-          className="h-9 w-9"
-          onClick={() => onChordingChange(!isChording)}
-          aria-pressed={isChording}
-          aria-label="Chord mode"
-        >
-          <Zap className="w-5 h-5" />
-        </Button>
-        <Button variant="outline" size="icon" className="h-9 w-9" onClick={onRestart} aria-label={restartLabel}>
-          <RefreshCw className="w-5 h-5" />
-        </Button>
-        {extra && <div className="flex-1 flex justify-center min-w-0">{extra}</div>}
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
-            <Button variant="outline" size="icon" className="h-9 w-9 ml-auto" aria-label="More options">
+            <Button variant="outline" size="icon" className="h-9 w-9" aria-label="More options">
               <MoreHorizontal className="w-5 h-5" />
             </Button>
           </DropdownMenuTrigger>
-          <DropdownMenuContent align="end" className="w-56">
+          <DropdownMenuContent align="start" className="w-56">
             {menu}
           </DropdownMenuContent>
         </DropdownMenu>
+        {extra && <div className="flex-1 flex justify-center min-w-0">{extra}</div>}
+        <div className="flex items-center gap-2 ml-auto">
+          <Button
+            variant={isFlagging ? 'default' : 'outline'}
+            size="icon"
+            className="h-9 w-9"
+            onClick={() => onFlaggingChange(!isFlagging)}
+            aria-pressed={isFlagging}
+            aria-label="Flag mode"
+          >
+            <Flag className="w-5 h-5" />
+          </Button>
+          <Button
+            variant={isChording ? 'default' : 'outline'}
+            size="icon"
+            className="h-9 w-9"
+            onClick={() => onChordingChange(!isChording)}
+            aria-pressed={isChording}
+            aria-label="Chord mode"
+          >
+            <Zap className="w-5 h-5" />
+          </Button>
+          <Button variant="outline" size="icon" className="h-9 w-9" onClick={onRestart} aria-label={restartLabel}>
+            <RefreshCw className="w-5 h-5" />
+          </Button>
+        </div>
       </div>
     </div>
   );
