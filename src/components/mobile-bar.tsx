@@ -1,10 +1,11 @@
 "use client";
 
 import type { ReactNode } from 'react';
-import { Flag, Zap, RefreshCw, MoreHorizontal } from 'lucide-react';
+import { Flag, RefreshCw, MoreHorizontal } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import {
   DropdownMenu,
+  DropdownMenuCheckboxItem,
   DropdownMenuContent,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
@@ -28,7 +29,7 @@ interface MobileBarProps {
   restartLabel?: string;
   // Shown on the controls row, between the menu and the buttons.
   extra?: ReactNode;
-  // DropdownMenu items for the ⋯ menu.
+  // DropdownMenu items for the ⋯ menu, shown below Chord mode.
   menu: ReactNode;
   className?: string;
 }
@@ -50,6 +51,9 @@ export default function MobileBar({
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="start" className="w-56">
+            <DropdownMenuCheckboxItem checked={isChording} onCheckedChange={onChordingChange}>
+              Chord mode
+            </DropdownMenuCheckboxItem>
             {menu}
           </DropdownMenuContent>
         </DropdownMenu>
@@ -64,16 +68,6 @@ export default function MobileBar({
             aria-label="Flag mode"
           >
             <Flag className="w-5 h-5" />
-          </Button>
-          <Button
-            variant={isChording ? 'default' : 'outline'}
-            size="icon"
-            className="h-9 w-9"
-            onClick={() => onChordingChange(!isChording)}
-            aria-pressed={isChording}
-            aria-label="Chord mode"
-          >
-            <Zap className="w-5 h-5" />
           </Button>
           <Button variant="outline" size="icon" className="h-9 w-9" onClick={onRestart} aria-label={restartLabel}>
             <RefreshCw className="w-5 h-5" />
